@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>💰 Expense Tracker</h1>
+            <p>Keep track of your income and expenses effectively</p>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+            <div class="card income">
+                <h3>Total Income</h3>
+                <div class="amount" id="totalIncome">₹0.00</div>
+            </div>
+            <div class="card expense">
+                <h3>Total Expenses</h3>
+                <div class="amount" id="totalExpenses">₹0.00</div>
+            </div>
+            <div class="card balance">
+                <h3>Net Balance</h3>
+                <div class="amount" id="netBalance">₹0.00</div>
+            </div>
+        </section>
+
+        <!-- Controls -->
+        <section class="controls">
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="openAddTransactionModal()">
+                    ➕ Add Transaction
+                </button>
+                <button class="btn btn-success" onclick="exportToCSV()">
+                    📄 Export CSV
+                </button>
+            </div>
+
+            <div class="filters">
+                <div class="form-group">
+                    <label for="filterCategory">Filter by Category:</label>
+                    <select id="filterCategory" class="form-control">
+                        <option value="">All Categories</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filterSubCategory">Filter by Sub-Category:</label>
+                    <select id="filterSubCategory" class="form-control">
+                        <option value="">All Sub-Categories</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filterDateFrom">Date From:</label>
+                    <input type="date" id="filterDateFrom" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="filterDateTo">Date To:</label>
+                    <input type="date" id="filterDateTo" class="form-control">
+                </div>
+            </div>
+        </section>
+
+        <!-- Transactions -->
+        <section class="transactions-section">
+            <div class="transactions-header">
+                <h2>Transaction History</h2>
+                <div class="sort-controls">
+                    <button class="btn btn-primary" onclick="sortTransactions('date', 'desc')">📅 Newest First</button>
+                    <button class="btn btn-primary" onclick="sortTransactions('date', 'asc')">📅 Oldest First</button>
+                    <button class="btn btn-primary" onclick="sortTransactions('amount', 'desc')">💰 High to Low</button>
+                    <button class="btn btn-primary" onclick="sortTransactions('amount', 'asc')">💰 Low to High</button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Sub-Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <!-- Transactions will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="chart-section">
+            <h2>Expense Breakdown</h2>
+            <div class="chart-container" id="chartContainer">
+                <canvas id="expenseChart" width="400" height="400"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add/Edit Transaction Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Transaction</h2>
+                <button class="close" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label>Category *</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="category" value="income" onchange="updateSubCategories()"> Income
+                        </label>
+                        <label>
+                            <input type="radio" name="category" value="expense" onchange="updateSubCategories()"> Expense
+                        </label>
+                    </div>
+                    <div class="error-message" id="categoryError">Please select a category</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subCategory">Sub-Category *</label>
+                    <select id="subCategory" name="subCategory" class="form-control">
+                        <option value="">Select Sub-Category</option>
+                    </select>
+                    <div class="error-message" id="subCategoryError">Please select a sub-category</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount *</label>
+                    <input type="number" id="amount" name="amount" class="form-control" step="0.01" min="0.01">
+                    <div class="error-message" id="amountError">Please enter a valid amount greater than 0</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date *</label>
+                    <input type="date" id="date" name="date" class="form-control">
+                    <div class="error-message" id="dateError">Please select a valid date (not in future)</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description (Optional)</label>
+                    <input type="text" id="description" name="description" class="form-control" maxlength="100" placeholder="Optional description...">
+                    <div class="error-message" id="descriptionError">Description cannot exceed 100 characters</div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success">💾 Save Transaction</button>
+                    <button type="button" class="btn btn-danger" onclick="closeModal()">❌ Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
